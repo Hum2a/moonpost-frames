@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <pattern id="ogDots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#F7F2E7" opacity="0.14"/>
+    </pattern>
+    <linearGradient id="ogGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5B82E" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#0B0A10" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ogViolet" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#0B0A10" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0B0A10"/>
+  <rect width="1200" height="630" fill="url(#ogGold)"/>
+  <rect width="1200" height="630" fill="url(#ogViolet)"/>
+  <rect width="1200" height="630" fill="url(#ogDots)"/>
+
+  <!-- Split diagonal slash -->
+  <polygon points="560,0 690,0 470,630 340,630" fill="#F5B82E" opacity="0.18"/>
+  <line x1="625" y1="0" x2="405" y2="630" stroke="#F7F2E7" stroke-width="6"/>
+
+  <!-- Left gold fighter silhouette (abstract) -->
+  <polygon points="150,630 220,380 185,290 250,235 305,290 285,375 340,630" fill="#F5B82E" opacity="0.9"/>
+  <!-- Right violet fighter silhouette (abstract) -->
+  <polygon points="870,630 920,370 895,280 960,225 1020,285 990,375 1050,630" fill="#7C3AED" opacity="0.9"/>
+
+  <!-- Moon stamp ring center -->
+  <circle cx="600" cy="300" r="195" fill="#0B0A10" fill-opacity="0.72" stroke="#F5B82E" stroke-width="6" stroke-dasharray="18 10"/>
+  <circle cx="600" cy="300" r="158" fill="none" stroke="#7C3AED" stroke-width="3"/>
+  <text x="600" y="255" text-anchor="middle" fill="#F5B82E" font-family="monospace" font-size="20" font-weight="700" letter-spacing="6">SHORT-FORM ANIMATION</text>
+  <text x="600" y="328" text-anchor="middle" fill="#F7F2E7" font-family="Arial Black, Impact, sans-serif" font-size="68" font-weight="900">MOONPOST</text>
+  <text x="600" y="392" text-anchor="middle" fill="#F5B82E" font-family="Arial Black, Impact, sans-serif" font-size="56" font-weight="900" letter-spacing="8">FRAMES</text>
+
+  <text x="600" y="575" text-anchor="middle" fill="#F7F2E7" opacity="0.8" font-family="monospace" font-size="20" letter-spacing="4">MOONPOST.HUMZA.WEBSITE · @MOONPOSTFRAMES</text>
+</svg>

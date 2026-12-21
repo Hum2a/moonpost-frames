@@ -1,0 +1,16 @@
+{
+  "name": "Moonpost Frames",
+  "short_name": "Moonpost",
+  "description": "Short-form animation studio. Original characters, fan fights, and process.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0a10",
+  "theme_color": "#f5b82e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

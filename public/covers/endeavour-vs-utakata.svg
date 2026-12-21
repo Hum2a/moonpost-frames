@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960" width="540" height="960">
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#F7F2E7" opacity="0.14"/>
+    </pattern>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B0A10"/>
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#0B0A10"/>
+    </linearGradient>
+    <linearGradient id="diag" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="540" height="960" fill="url(#bg)"/>
+  <rect width="540" height="960" fill="url(#dots)"/>
+
+  <!-- Diagonal Persona-style slash -->
+  <g transform="rotate(20 270 480)">
+    <rect x="-120" y="360" width="780" height="240" fill="url(#diag)" opacity="0.32"/>
+    <rect x="-120" y="346" width="780" height="14" fill="#F59E0B"/>
+    <rect x="-120" y="600" width="780" height="10" fill="#FDE68A"/>
+  </g>
+
+  <!-- Abstract original kinetic motif -->
+  <polygon points="270,220 310,390 480,350 360,480 490,600 320,565 270,740 220,565 55,600 185,480 65,350 230,390" fill="#F59E0B" opacity="0.22"/>
+        <polygon points="270,290 298,425 425,400 330,485 415,565 295,535 270,665 245,535 125,565 210,485 115,400 242,425" fill="#FDE68A" opacity="0.85"/>
+
+  <!-- Moonpost stamp mark -->
+  <g transform="translate(446, 98)">
+    <circle r="48" fill="#0B0A10" fill-opacity="0.75" stroke="#F59E0B" stroke-width="3" stroke-dasharray="8 5"/>
+    <circle r="34" fill="none" stroke="#F7F2E7" stroke-width="1.5" opacity="0.6"/>
+    <path d="M5,-16 C-8,-14 -16,-3 -14,10 C-12,20 -1,26 10,23 C4,22 -3,17 -5,9 C-7,-1 -2,-11 5,-16 Z" fill="#F59E0B"/>
+  </g>
+
+  <!-- Series code badge -->
+  <g transform="translate(36, 52)">
+    <polygon points="0,0 162,0 148,44 -10,44" fill="#F59E0B"/>
+    <text x="14" y="30" fill="#0B0A10" font-family="Arial Black, Impact, sans-serif" font-size="22" font-weight="900" letter-spacing="1">MV-02</text>
+  </g>
+
+  <!-- Top & bottom high-impact poster typography -->
+  <rect x="0" y="715" width="540" height="245" fill="#0B0A10" fill-opacity="0.82"/>
+  <rect x="0" y="715" width="540" height="6" fill="#F59E0B"/>
+  <text x="36" y="766" fill="#F59E0B" font-family="monospace" font-size="18" font-weight="700" letter-spacing="3">MHA × NARUTO</text>
+  <text x="36" y="828" fill="#F7F2E7" font-family="Arial Black, Impact, sans-serif" font-size="44" font-weight="900">ENDEAVOUR</text>
+  <text x="36" y="886" fill="#FDE68A" font-family="Arial Black, Impact, sans-serif" font-size="44" font-weight="900">UTAKATA</text>
+  <text x="36" y="928" fill="#F7F2E7" opacity="0.65" font-family="monospace" font-size="14" letter-spacing="2">MOONPOST FRAMES // 9:16</text>
+
+  <!-- Outer film frame border -->
+  <rect x="10" y="10" width="520" height="940" fill="none" stroke="#F7F2E7" stroke-width="3" opacity="0.28"/>
+</svg>

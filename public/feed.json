@@ -1,0 +1,145 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Moonpost Frames",
+  "home_page_url": "https://moonpost.humza.website",
+  "feed_url": "https://moonpost.humza.website/feed.json",
+  "description": "Daily short-form animation drops at 19:00 Europe/London. AI-assisted animation, directed by hand.",
+  "items": [
+    {
+      "id": "https://moonpost.humza.website/#mv-01",
+      "url": "https://moonpost.humza.website/#versus",
+      "title": "MV-01: REN AMAMIYA MAKOTO YUKI",
+      "summary": "PERSONA 5 × 3 — Moonpost Frames showcase entry.",
+      "image": "https://moonpost.humza.website/covers/ren-vs-makoto.svg",
+      "date_published": "2026-12-22T19:00:00.000Z"
+    },
+    {
+      "id": "https://moonpost.humza.website/#mv-02",
+      "url": "https://moonpost.humza.website/#versus",
+      "title": "MV-02: ENDEAVOUR UTAKATA",
+      "summary": "MHA × NARUTO — Moonpost Frames showcase entry.",
+      "image": "https://moonpost.humza.website/covers/endeavour-vs-utakata.svg",
+      "date_published": "2026-12-23T19:00:00.000Z"
+    },
+    {
+      "id": "https://moonpost.humza.website/#mv-03",
+      "url": "https://moonpost.humza.website/#versus",
+      "title": "MV-03: MUDKIP DARKRAI",
+      "summary": "POKÉMON — Moonpost Frames showcase entry.",
+      "image": "https://moonpost.humza.website/covers/mudkip-vs-darkrai.svg",
+      "date_published": "2026-12-24T19:00:00.000Z"
+    },
+    {
+      "id": "https://moonpost.humza.website/#or-01",
+      "url": "https://moonpost.humza.website/#versus",
+      "title": "OR-01: BIOME CHASE",
+      "summary": "ORIGINALS — Moonpost Frames showcase entry.",
+      "image": "https://moonpost.humza.website/covers/biome-chase.svg",
+      "date_published": "2026-12-25T19:00:00.000Z"
+    },
+    {
+      "id": "https://moonpost.humza.website/#or-02",
+      "url": "https://moonpost.humza.website/#versus",
+      "title": "OR-02: MOUNTAIN DUEL",
+      "summary": "ORIGINALS — Moonpost Frames showcase entry.",
+      "image": "https://moonpost.humza.website/covers/mountain-duel.svg",
+      "date_published": "2026-12-26T19:00:00.000Z"
+    },
+    {
+      "id": "https://moonpost.humza.website/#or-03",
+      "url": "https://moonpost.humza.website/#versus",
+      "title": "OR-03: INFINITY KICK",
+      "summary": "GOLD VS VIOLET — Moonpost Frames showcase entry.",
+      "image": "https://moonpost.humza.website/covers/infinity-kick.svg",
+      "date_published": "2026-12-27T19:00:00.000Z"
+    },
+    {
+      "id": "https://moonpost.humza.website/#or-04",
+      "url": "https://moonpost.humza.website/#versus",
+      "title": "OR-04: ROOFTOP SPAR",
+      "summary": "ORIGINALS — Moonpost Frames showcase entry.",
+      "image": "https://moonpost.humza.website/covers/rooftop-spar.svg",
+      "date_published": "2026-12-28T19:00:00.000Z"
+    },
+    {
+      "id": "https://moonpost.humza.website/#mv-04",
+      "url": "https://moonpost.humza.website/#versus",
+      "title": "MV-04: PERSONA 5 X BEHEEYEM",
+      "summary": "P5X × POKÉMON — Moonpost Frames showcase entry.",
+      "image": "https://moonpost.humza.website/covers/p5x-vs-beheeyem.svg",
+      "date_published": "2026-12-29T19:00:00.000Z"
+    },
+    {
+      "id": "https://moonpost.humza.website/#mv-05",
+      "url": "https://moonpost.humza.website/#versus",
+      "title": "MV-05: ANN TAKAMAKI JUBEI",
+      "summary": "P5 × BLAZBLUE — Moonpost Frames showcase entry.",
+      "image": "https://moonpost.humza.website/covers/ann-vs-jubei.svg",
+      "date_published": "2026-12-30T19:00:00.000Z"
+    },
+    {
+      "id": "https://moonpost.humza.website/#mv-06",
+      "url": "https://moonpost.humza.website/#versus",
+      "title": "MV-06: MUDKIP KID BUU EXT.",
+      "summary": "PKMN × DBZ — Moonpost Frames showcase entry.",
+      "image": "https://moonpost.humza.website/covers/mudkip-vs-kid-buu-ext.svg",
+      "date_published": "2026-12-31T19:00:00.000Z"
+    },
+    {
+      "id": "https://moonpost.humza.website/#mv-07",
+      "url": "https://moonpost.humza.website/#versus",
+      "title": "MV-07: MUDKIP BIOME CHASE",
+      "summary": "POKÉMON — Moonpost Frames showcase entry.",
+      "image": "https://moonpost.humza.website/covers/mudkip-biome-chase.svg",
+      "date_published": "2027-01-01T19:00:00.000Z"
+    },
+    {
+      "id": "https://moonpost.humza.website/#mv-08",
+      "url": "https://moonpost.humza.website/#versus",
+      "title": "MV-08: INFERNAPE HITMONLEE",
+      "summary": "POKÉMON — Moonpost Frames showcase entry.",
+      "image": "https://moonpost.humza.website/covers/infernape-vs-hitmonlee.svg",
+      "date_published": "2027-01-02T19:00:00.000Z"
+    },
+    {
+      "id": "https://moonpost.humza.website/#or-05",
+      "url": "https://moonpost.humza.website/#versus",
+      "title": "OR-05: SNOW TO SPACE",
+      "summary": "GOLD VS VIOLET — Moonpost Frames showcase entry.",
+      "image": "https://moonpost.humza.website/covers/snow-to-space.svg",
+      "date_published": "2027-01-03T19:00:00.000Z"
+    },
+    {
+      "id": "https://moonpost.humza.website/#mv-09",
+      "url": "https://moonpost.humza.website/#versus",
+      "title": "MV-09: BROLY KING KAI",
+      "summary": "DRAGON BALL — Moonpost Frames showcase entry.",
+      "image": "https://moonpost.humza.website/covers/broly-vs-king-kai.svg",
+      "date_published": "2027-01-04T19:00:00.000Z"
+    },
+    {
+      "id": "https://moonpost.humza.website/#mv-10",
+      "url": "https://moonpost.humza.website/#versus",
+      "title": "MV-10: LUCARIO WOBBUFFET",
+      "summary": "POKÉMON — Moonpost Frames showcase entry.",
+      "image": "https://moonpost.humza.website/covers/lucario-vs-wobbuffet.svg",
+      "date_published": "2027-01-05T19:00:00.000Z"
+    },
+    {
+      "id": "https://moonpost.humza.website/#mv-11",
+      "url": "https://moonpost.humza.website/#versus",
+      "title": "MV-11: MUDKIP KID BUU",
+      "summary": "IG SHORT — Moonpost Frames showcase entry.",
+      "image": "https://moonpost.humza.website/covers/mudkip-vs-kid-buu-short.svg",
+      "date_published": "2027-01-05T19:00:00.000Z"
+    },
+    {
+      "id": "https://moonpost.humza.website/#mv-12",
+      "url": "https://moonpost.humza.website/#versus",
+      "title": "MV-12: MUDKIP MAJIN BUU",
+      "summary": "IG REEL — Moonpost Frames showcase entry.",
+      "image": "https://moonpost.humza.website/covers/mudkip-vs-majin-buu.svg",
+      "date_published": "2027-01-05T19:00:00.000Z"
+    }
+  ]
+}

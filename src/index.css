@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@theme {
+  --color-mp-ink: #0b0a10;
+  --color-mp-charcoal: #14121d;
+  --color-mp-panel: #1a1626;
+  --color-mp-cream: #f7f2e7;
+  --color-mp-gold: #f5b82e;
+  --color-mp-gold-hot: #ffd54f;
+  --color-mp-violet: #7c3aed;
+  --color-mp-violet-hot: #a855f7;
+  --color-mp-crimson: #e11d48;
+
+  --font-display: "Archivo Black", system-ui, -apple-system, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --mp-ink: #0b0a10;
+  --mp-charcoal: #14121d;
+  --mp-cream: #f7f2e7;
+  --mp-gold: #f5b82e;
+  --mp-violet: #7c3aed;
+  --mp-ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background-color: var(--mp-ink);
+  color: var(--mp-cream);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--mp-ink);
+  color: var(--mp-cream);
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+/* Override @hum2a/playground tokens gently to unify gold-vs-violet identity */
+.pg-root {
+  --pg-bg: #0b0a10;
+  --pg-surface: #14121d;
+  --pg-accent: #f5b82e;
+  --pg-charge: #7c3aed;
+}
+
+/* Halftone comic background overlays */
+.mp-halftone {
+  background-image: radial-gradient(rgba(247, 242, 231, 0.12) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+.mp-halftone-gold {
+  background-image: radial-gradient(rgba(245, 184, 46, 0.16) 1.2px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+
+.mp-halftone-violet {
+  background-image: radial-gradient(rgba(124, 58, 237, 0.18) 1.2px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+
+/* Diagonal Persona-style slash clips */
+.mp-slash-panel {
+  clip-path: polygon(0 0, 100% 2.5%, 100% 97.5%, 0 100%);
+}
+
+.mp-slash-btn {
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+.mp-skew-badge {
+  transform: skewX(-10deg);
+}
+
+.mp-skew-badge > span {
+  display: inline-block;
+  transform: skewX(10deg);
+}
+
+/* Film-strip sprocket borders */
+.mp-film-rail-v {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 8px,
+    rgba(247, 242, 231, 0.72) 8px,
+    rgba(247, 242, 231, 0.72) 20px,
+    transparent 20px,
+    transparent 30px
+  );
+  background-size: 8px 30px;
+  background-repeat: repeat-y;
+  background-position: center;
+}
+
+.mp-film-rail-h {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 10px,
+    rgba(245, 184, 46, 0.65) 10px,
+    rgba(245, 184, 46, 0.65) 26px,
+    transparent 26px,
+    transparent 38px
+  );
+  background-size: 38px 7px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Kinetic marquee */
+@keyframes mp-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.mp-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: mp-marquee 28s linear infinite;
+}
+
+.mp-marquee:hover .mp-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Stamp ring slow rotation */
+@keyframes mp-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mp-spin-slow {
+  animation: mp-spin-slow 28s linear infinite;
+}
+
+.mp-spin-reverse {
+  animation: mp-spin-slow 22s linear infinite reverse;
+}
+
+/* React Bits Aurora-inspired shifting ambient mesh */
+@keyframes mp-aurora-shift {
+  0%,
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+    opacity: 0.78;
+  }
+}
+
+.mp-aurora-blob {
+  animation: mp-aurora-shift 14s ease-in-out infinite;
+}
+
+.mp-aurora-blob-alt {
+  animation: mp-aurora-shift 18s ease-in-out infinite reverse;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 3px solid var(--mp-gold);
+  outline-offset: 3px;
+}
+
+/* Hard-edged comic shadow */
+.mp-hard-shadow {
+  box-shadow: 6px 6px 0px #000000, 10px 10px 0px rgba(124, 58, 237, 0.45);
+}
+
+.mp-hard-shadow-gold {
+  box-shadow: 6px 6px 0px #000000, 10px 10px 0px rgba(245, 184, 46, 0.5);
+}
+
+/* Subtle screen-grain noise */
+.mp-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Desktop custom cursor hiding native cursor only when enabled */
+@media (hover: hover) and (pointer: fine) {
+  body.mp-custom-cursor-active {
+    cursor: none;
+  }
+  body.mp-custom-cursor-active a,
+  body.mp-custom-cursor-active button,
+  body.mp-custom-cursor-active [role="button"] {
+    cursor: none;
+  }
+}
+
+/* Full calm mode for prefers-reduced-motion OR manual reduced-motion toggle */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .mp-marquee-track,
+  .mp-spin-slow,
+  .mp-spin-reverse,
+  .mp-aurora-blob,
+  .mp-aurora-blob-alt {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+html[data-reduced-motion="true"] {
+  scroll-behavior: auto;
+}
+
+html[data-reduced-motion="true"] .mp-marquee-track,
+html[data-reduced-motion="true"] .mp-spin-slow,
+html[data-reduced-motion="true"] .mp-spin-reverse,
+html[data-reduced-motion="true"] .mp-aurora-blob,
+html[data-reduced-motion="true"] .mp-aurora-blob-alt {
+  animation: none !important;
+}
+
+html[data-reduced-motion="true"] .mp-aurora-blob,
+html[data-reduced-motion="true"] .mp-aurora-blob-alt {
+  transform: none !important;
+}
