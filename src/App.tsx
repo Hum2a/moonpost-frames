@@ -39,22 +39,47 @@ export function App() {
     };
   }, []);
 
-  // Lenis smooth scrolling — disabled when reduced motion / Calm Mode is active
+  // Lenis smooth scrolling — disabled when reduced motion / Calm Mode is active,
+  // and paused automatically when the browser tab is hidden.
   useEffect(() => {
     if (reducedMotion) return;
     const lenis = new Lenis({
       duration: 1.05,
       smoothWheel: true,
     });
-    lenis.on('scroll', ScrollTrigger.update);
+    const onLenisScroll = () => ScrollTrigger.update();
+    lenis.on('scroll', onLenisScroll);
+
+    let rafId = 0;
     const raf = (time: number) => {
+      if (document.hidden) {
+        rafId = 0;
+        return;
+      }
       lenis.raf(time);
       rafId = window.requestAnimationFrame(raf);
     };
-    let rafId = window.requestAnimationFrame(raf);
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else if (!rafId) {
+        rafId = window.requestAnimationFrame(raf);
+      }
+    };
+
+    document.addEventListener('visibilitychange', onVisibility);
+    if (!document.hidden) {
+      rafId = window.requestAnimationFrame(raf);
+    }
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', onVisibility);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      lenis.off('scroll', onLenisScroll);
       lenis.destroy();
     };
   }, [reducedMotion]);

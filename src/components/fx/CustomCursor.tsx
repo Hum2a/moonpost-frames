@@ -6,13 +6,23 @@ interface CustomCursorProps {
 
 /**
  * Desktop-only custom cursor with gold reticle & violet ink trail.
- * Disabled automatically on touch devices or reduced motion.
+ * Uses demand-driven rAF: sleeps automatically when idle or tab is hidden,
+ * wakes on pointer motion. Zero idle CPU burn.
  */
 export function CustomCursor({ reducedMotion }: CustomCursorProps) {
-  const [finePointer] = useState<boolean>(() => {
+  const [finePointer, setFinePointer] = useState<boolean>(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;
     return window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const onChange = (e: MediaQueryListEvent) => setFinePointer(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
   const enabled = finePointer && !reducedMotion;
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
@@ -36,15 +46,33 @@ export function CustomCursor({ reducedMotion }: CustomCursorProps) {
     let trailY = -100;
     let hoveringInteractive = false;
     let rafId = 0;
+    let destroyed = false;
+
+    const scheduleTick = () => {
+      if (!rafId && !destroyed && !document.hidden) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
 
     const onMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
       const target = e.target as HTMLElement | null;
       hoveringInteractive = Boolean(target?.closest('a, button, [role="button"], input, select'));
+      scheduleTick();
+    };
+
+    const onVisibility = () => {
+      if (document.hidden && rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
     };
 
     const tick = () => {
+      rafId = 0;
+      if (destroyed || document.hidden) return;
+
       ringX += (mouseX - ringX) * 0.22;
       ringY += (mouseY - ringY) * 0.22;
       trailX += (ringX - trailX) * 0.14;
@@ -60,15 +88,26 @@ export function CustomCursor({ reducedMotion }: CustomCursorProps) {
       if (trailRef.current) {
         trailRef.current.style.transform = `translate3d(${trailX - 10}px, ${trailY - 10}px, 0)`;
       }
-      rafId = window.requestAnimationFrame(tick);
+
+      const settled =
+        Math.abs(mouseX - ringX) < 0.15 &&
+        Math.abs(mouseY - ringY) < 0.15 &&
+        Math.abs(ringX - trailX) < 0.15 &&
+        Math.abs(ringY - trailY) < 0.15;
+
+      if (!settled) {
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
 
     window.addEventListener('mousemove', onMove, { passive: true });
-    rafId = window.requestAnimationFrame(tick);
+    document.addEventListener('visibilitychange', onVisibility);
 
     return () => {
+      destroyed = true;
       window.removeEventListener('mousemove', onMove);
-      window.cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', onVisibility);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [enabled]);
 
@@ -82,7 +121,7 @@ export function CustomCursor({ reducedMotion }: CustomCursorProps) {
       />
       <div
         ref={ringRef}
-        className="fixed left-0 top-0 h-9 w-9 rounded-full border-2 border-[#F5B82E] transition-[width,height] duration-150 will-change-transform"
+        className="fixed left-0 top-0 h-9 w-9 rounded-full border-2 border-[#F5B82E] will-change-transform"
       />
       <div
         ref={dotRef}

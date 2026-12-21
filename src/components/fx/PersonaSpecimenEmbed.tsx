@@ -1,7 +1,7 @@
 import allOutBurst from '@hum2a/playground/specimens/all-out-completion-burst';
 import arcanaCardDraw from '@hum2a/playground/specimens/arcana-card-draw';
 import type { Specimen, SpecimenPayload } from '@hum2a/playground';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const ALLOWED_SPECIMENS: Record<string, Specimen> = {
   'all-out-completion-burst': allOutBurst,
@@ -28,7 +28,8 @@ function buildSrcDoc(
 
 /**
  * Live sandboxed embed of single portable Persona-inspired specimens from @hum2a/playground.
- * Uses per-slug subpath imports so the bundle only includes these 2 specimens (~15 KB vs 9.7 MB).
+ * Lazy-mounts the iframe only when scrolled near the viewport (IntersectionObserver)
+ * and unloads when scrolled far away to save memory & CPU.
  * Always keeps sandbox="allow-scripts" only (never allow-same-origin).
  */
 export function PersonaSpecimenEmbed({
@@ -36,10 +37,29 @@ export function PersonaSpecimenEmbed({
   reducedMotion,
   label,
 }: PersonaSpecimenEmbedProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
   const [srcDoc, setSrcDoc] = useState<string | null>(null);
   const specimen = ALLOWED_SPECIMENS[specimenId];
 
   useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setInView(Boolean(entries[0]?.isIntersecting));
+      },
+      { rootMargin: '260px 0px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
     let active = true;
     void specimen.loadPayload().then((payload: SpecimenPayload) => {
       if (!active) return;
@@ -55,15 +75,15 @@ export function PersonaSpecimenEmbed({
     return () => {
       active = false;
     };
-  }, [specimen, reducedMotion]);
+  }, [inView, specimen, reducedMotion]);
 
   return (
-    <div className="overflow-hidden border-2 border-[#7C3AED]/70 bg-[#0B0A10]">
+    <div ref={containerRef} className="overflow-hidden border-2 border-[#7C3AED]/70 bg-[#0B0A10]">
       <div className="flex items-center justify-between border-b border-[#F7F2E7]/10 bg-[#14121D] px-3 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-[#F5B82E]">
         <span>@hum2a/playground · {label}</span>
         <span className="text-[#C084FC]">{specimen.ref}</span>
       </div>
-      {srcDoc ? (
+      {inView && srcDoc ? (
         <iframe
           title={specimen.preview.label || specimen.title}
           sandbox="allow-scripts"
@@ -73,7 +93,7 @@ export function PersonaSpecimenEmbed({
         />
       ) : (
         <div className="flex h-[220px] items-center justify-center font-mono text-xs text-[#F7F2E7]/50">
-          Loading specimen…
+          {inView ? 'Loading specimen…' : 'Specimen ready on scroll'}
         </div>
       )}
     </div>

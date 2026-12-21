@@ -114,6 +114,7 @@ export function VersusGridSection({
                         src={video.coverImage}
                         alt={video.coverAlt}
                         loading="lazy"
+                        decoding="async"
                         width={540}
                         height={960}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

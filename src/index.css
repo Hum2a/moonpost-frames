@@ -188,7 +188,7 @@ body {
   box-shadow: 6px 6px 0px #000000, 10px 10px 0px rgba(245, 184, 46, 0.5);
 }
 
-/* Subtle screen-grain noise */
+/* Subtle screen-grain noise on its own isolated GPU layer */
 .mp-grain::after {
   content: "";
   position: fixed;
@@ -196,7 +196,19 @@ body {
   pointer-events: none;
   z-index: 40;
   opacity: 0.035;
+  contain: strict;
+  transform: translateZ(0);
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Defer off-screen layout/paint for below-the-fold sections without visual loss */
+#featured,
+#versus,
+#originals,
+#process,
+#about {
+  content-visibility: auto;
+  contain-intrinsic-size: 900px;
 }
 
 /* Desktop custom cursor hiding native cursor only when enabled */
