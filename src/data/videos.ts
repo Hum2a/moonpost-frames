@@ -2,7 +2,8 @@ import type { VideoEntry } from '../types/video';
 
 export const STUDIO_SOCIALS = {
   handle: '@moonpostframes',
-  youtubeChannelUrl: 'https://www.youtube.com/@moonpostframes',
+  youtubeHandle: '@Squarebracketslol',
+  youtubeChannelUrl: 'https://www.youtube.com/@Squarebracketslol',
   instagramProfileUrl: 'https://www.instagram.com/moonpostframes/',
   siteUrl: 'https://moonpost.humza.website',
 } as const;
