@@ -38,4 +38,20 @@ test.describe('Moonpost Frames smoke tests', () => {
     const attr = await page.locator('html').getAttribute('data-reduced-motion');
     expect(attr).toBe('true');
   });
+
+  test('supports ?v=<slug> deep links and Prev/Next lightbox navigation', async ({ page }) => {
+    await page.goto('/?v=ren-amamiya-vs-makoto-yuki');
+    await expect(page.getByRole('dialog', { name: 'Ren Amamiya vs Makoto Yuki' })).toBeVisible();
+    await page.getByRole('button', { name: 'Next video' }).click();
+    await expect(page.getByRole('dialog', { name: 'Endeavour vs Utakata' })).toBeVisible();
+    expect(page.url()).toContain('v=endeavour-vs-utakata');
+  });
+
+  test('filters by Live Now vs Upcoming Queue status', async ({ page }) => {
+    await page.goto('/');
+    const versusSection = page.locator('#versus');
+    await versusSection.getByRole('button', { name: /Live Now \(2\)/i }).click();
+    await expect(versusSection.getByText('Moonpost Versus 11')).toBeVisible();
+    await expect(versusSection.getByText('Moonpost Versus 01')).toBeHidden();
+  });
 });

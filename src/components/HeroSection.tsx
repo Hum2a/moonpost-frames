@@ -7,6 +7,7 @@ import { playStampImpact, playUiTick } from '../lib/sound';
 import type { VideoEntry } from '../types/video';
 import { MagnetButton } from './fx/MagnetButton';
 import { MoonCanvas } from './fx/MoonCanvas';
+import { DropCountdown } from './DropCountdown';
 import { InstagramIcon as Instagram, YouTubeIcon as Youtube } from './icons/BrandIcons';
 
 interface HeroSectionProps {
@@ -179,6 +180,8 @@ export function HeroSection({ videos, reducedMotion, soundEnabled }: HeroSection
           <span className="font-bold text-[#C084FC]">violet</span> duels, high-impact fan fights,
           and frame-by-frame process cuts. No names. Just impact frames.
         </p>
+
+        <DropCountdown videos={videos} reducedMotion={reducedMotion} />
 
         {/* Magnetic CTA buttons */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">

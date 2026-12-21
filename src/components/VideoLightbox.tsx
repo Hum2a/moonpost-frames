@@ -1,5 +1,5 @@
-import { Calendar, ExternalLink, Play } from 'lucide-react';
-import { useState } from 'react';
+import { Calendar, Check, ChevronLeft, ChevronRight, ExternalLink, Link2, Play } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { STUDIO_SOCIALS } from '../data/videos';
 import { getInstagramEmbedUrl, getYouTubeWatchUrl } from '../lib/videoFilters';
 import type { VideoEntry } from '../types/video';
@@ -9,20 +9,57 @@ import { Badge, Dialog, Notice } from './ui/Primitives';
 interface VideoLightboxProps {
   video: VideoEntry | null;
   onClose: () => void;
+  onPrev?: () => void;
+  onNext?: () => void;
+  currentIndex?: number;
+  totalCount?: number;
 }
 
 /**
  * Lightbox player with:
  * 1) lite-youtube-embed facade (thumbnail + play button; iframe mounted ONLY on click)
  * 2) Official Instagram reel embed when `instagramReelId` is provided, with safe fallback card
- * 3) Zero broken blank boxes when IDs are pending or blocked by browser privacy settings.
+ * 3) Shareable deep-link copy button + ArrowLeft/ArrowRight reel navigation.
  */
-export function VideoLightbox({ video, onClose }: VideoLightboxProps) {
+export function VideoLightbox({
+  video,
+  onClose,
+  onPrev,
+  onNext,
+  currentIndex,
+  totalCount,
+}: VideoLightboxProps) {
   const [ytActive, setYtActive] = useState(false);
   const [igEmbedLoaded, setIgEmbedLoaded] = useState(false);
   const [showIgEmbed, setShowIgEmbed] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!video) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft' && onPrev) {
+        e.preventDefault();
+        onPrev();
+      } else if (e.key === 'ArrowRight' && onNext) {
+        e.preventDefault();
+        onNext();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [video, onPrev, onNext]);
 
   if (!video) return null;
+
+  const shareUrl = `${STUDIO_SOCIALS.siteUrl}/?v=${encodeURIComponent(video.slug)}`;
+
+  const handleCopyLink = () => {
+    if (navigator.clipboard?.writeText) {
+      void navigator.clipboard.writeText(shareUrl);
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1800);
+  };
 
   return (
     <Dialog open={Boolean(video)} onClose={onClose} title={video.title}>
@@ -175,9 +212,47 @@ export function VideoLightbox({ video, onClose }: VideoLightboxProps) {
                 {video.youtubeId ? 'Open YouTube Short' : 'YouTube Channel'}
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
+
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 border border-[#7C3AED]/70 bg-[#14121D] px-4 py-2 font-mono text-xs font-bold uppercase text-[#E9D5FF] hover:border-[#F5B82E] hover:text-[#F5B82E]"
+              >
+                {copied ? <Check className="h-4 w-4 text-[#F5B82E]" /> : <Link2 className="h-4 w-4" />}
+                {copied ? 'Link Copied' : 'Copy Link'}
+              </button>
             </div>
           </div>
         </div>
+
+        {/* Prev / Next reel navigation */}
+        {(onPrev || onNext) && (
+          <div className="flex items-center justify-between border-t border-[#F7F2E7]/15 pt-4">
+            <button
+              type="button"
+              onClick={onPrev}
+              aria-label="Previous video"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 border border-[#F7F2E7]/25 bg-[#14121D] px-4 py-2 font-mono text-xs font-bold uppercase text-[#F7F2E7] hover:border-[#F5B82E] hover:text-[#F5B82E]"
+            >
+              <ChevronLeft className="h-4 w-4" />
+              Prev
+            </button>
+            {typeof currentIndex === 'number' && typeof totalCount === 'number' && (
+              <span className="font-mono text-xs text-[#F7F2E7]/65">
+                {currentIndex + 1} / {totalCount}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={onNext}
+              aria-label="Next video"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 border border-[#F7F2E7]/25 bg-[#14121D] px-4 py-2 font-mono text-xs font-bold uppercase text-[#F7F2E7] hover:border-[#F5B82E] hover:text-[#F5B82E]"
+            >
+              Next
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        )}
       </div>
     </Dialog>
   );

@@ -25,8 +25,44 @@ gsap.registerPlugin(ScrollTrigger);
 export function App() {
   const { userCalmMode, setUserCalmMode, reducedMotion } = useReducedMotion();
   const [videos, setVideos] = useState<VideoEntry[]>(VIDEOS);
-  const [selectedVideo, setSelectedVideo] = useState<VideoEntry | null>(null);
+  const [selectedVideo, setSelectedVideo] = useState<VideoEntry | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const slug = new URLSearchParams(window.location.search).get('v');
+    if (!slug) return null;
+    return VIDEOS.find((v) => v.slug === slug) ?? null;
+  });
   const [soundEnabled, setSoundEnabled] = useState(false);
+
+  // Sync deep-link ?v=<slug> when opening/closing/navigating lightbox
+  const openVideo = (video: VideoEntry) => {
+    setSelectedVideo(video);
+    const url = new URL(window.location.href);
+    url.searchParams.set('v', video.slug);
+    window.history.replaceState({}, '', url.toString());
+  };
+
+  const closeVideo = () => {
+    setSelectedVideo(null);
+    const url = new URL(window.location.href);
+    url.searchParams.delete('v');
+    window.history.replaceState({}, '', url.toString());
+  };
+
+  const selectedIndex = selectedVideo
+    ? videos.findIndex((v) => v.slug === selectedVideo.slug)
+    : -1;
+
+  const handlePrevVideo = () => {
+    if (videos.length === 0) return;
+    const prevIdx = selectedIndex <= 0 ? videos.length - 1 : selectedIndex - 1;
+    openVideo(videos[prevIdx]);
+  };
+
+  const handleNextVideo = () => {
+    if (videos.length === 0) return;
+    const nextIdx = selectedIndex >= videos.length - 1 ? 0 : selectedIndex + 1;
+    openVideo(videos[nextIdx]);
+  };
 
   // Load via swappable adapter so Projects API can replace videos.ts later
   useEffect(() => {
@@ -125,13 +161,13 @@ export function App() {
 
             <FeaturedReelSection
               video={featuredVideo}
-              onOpenVideo={setSelectedVideo}
+              onOpenVideo={openVideo}
               soundEnabled={soundEnabled}
             />
 
             <VersusGridSection
               videos={videos}
-              onOpenVideo={setSelectedVideo}
+              onOpenVideo={openVideo}
               reducedMotion={reducedMotion}
               soundEnabled={soundEnabled}
             />
@@ -152,7 +188,11 @@ export function App() {
           <VideoLightbox
             key={selectedVideo?.slug ?? 'closed'}
             video={selectedVideo}
-            onClose={() => setSelectedVideo(null)}
+            onClose={closeVideo}
+            onPrev={handlePrevVideo}
+            onNext={handleNextVideo}
+            currentIndex={selectedIndex >= 0 ? selectedIndex : undefined}
+            totalCount={videos.length}
           />
         </div>
       </MotionConfig>

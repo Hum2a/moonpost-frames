@@ -200,4 +200,31 @@ const feed = {
   })),
 };
 writeFileSync(join(root, 'public', 'feed.json'), JSON.stringify(feed, null, 2), 'utf8');
-console.log(`Generated ${covers.length} SVG covers, og-image.svg, and feed.json`);
+
+// RSS 2.0 XML feed alongside feed.json
+const rssItems = feed.items
+  .map(
+    (item) => `    <item>
+      <title><![CDATA[${item.title}]]></title>
+      <link>${item.url}</link>
+      <guid isPermaLink="false">${item.id}</guid>
+      <description><![CDATA[${item.summary}]]></description>
+      <pubDate>${new Date(item.date_published).toUTCString()}</pubDate>
+    </item>`,
+  )
+  .join('\n');
+
+const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Moonpost Frames</title>
+    <link>https://moonpost.humza.website</link>
+    <description>Daily short-form animation drops at 19:00 Europe/London. AI-assisted animation, directed by hand.</description>
+    <language>en-gb</language>
+${rssItems}
+  </channel>
+</rss>
+`;
+writeFileSync(join(root, 'public', 'feed.xml'), rssXml, 'utf8');
+
+console.log(`Generated ${covers.length} SVG covers, og-image.svg, feed.json, and feed.xml`);

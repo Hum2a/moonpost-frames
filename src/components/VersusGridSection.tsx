@@ -8,6 +8,8 @@ import { SpotlightTiltCard } from './fx/SpotlightTiltCard';
 import { InstagramIcon as Instagram } from './icons/BrandIcons';
 import { Chip } from './ui/Primitives';
 
+type StatusFilter = 'all' | 'live' | 'queue';
+
 interface VersusGridSectionProps {
   videos: VideoEntry[];
   onOpenVideo: (video: VideoEntry) => void;
@@ -22,9 +24,28 @@ export function VersusGridSection({
   soundEnabled,
 }: VersusGridSectionProps) {
   const [activeTag, setActiveTag] = useState<FilterTag>('All');
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
 
   const counts = useMemo(() => getSeriesCounts(videos), [videos]);
-  const visibleVideos = useMemo(() => filterVideos(videos, activeTag), [videos, activeTag]);
+  const liveCount = useMemo(
+    () => videos.filter((v) => Boolean(v.youtubeId) || Boolean(v.instagramOnly)).length,
+    [videos],
+  );
+  const queueCount = useMemo(
+    () => videos.filter((v) => !v.youtubeId && !v.instagramOnly).length,
+    [videos],
+  );
+
+  const visibleVideos = useMemo(() => {
+    const byTag = filterVideos(videos, activeTag);
+    if (statusFilter === 'live') {
+      return byTag.filter((v) => Boolean(v.youtubeId) || Boolean(v.instagramOnly));
+    }
+    if (statusFilter === 'queue') {
+      return byTag.filter((v) => !v.youtubeId && !v.instagramOnly);
+    }
+    return byTag;
+  }, [videos, activeTag, statusFilter]);
 
   return (
     <section
@@ -74,6 +95,38 @@ export function VersusGridSection({
         <p className="sr-only" aria-live="polite">
           Showing {visibleVideos.length} videos for filter {activeTag}
         </p>
+
+        {/* Live Now / Upcoming Queue toggle */}
+        <div
+          role="group"
+          aria-label="Filter videos by release status"
+          className="mb-6 flex flex-wrap items-center gap-2"
+        >
+          {(
+            [
+              { id: 'all', label: `All Status (${videos.length})` },
+              { id: 'live', label: `Live Now (${liveCount})` },
+              { id: 'queue', label: `Upcoming Queue (${queueCount})` },
+            ] as { id: StatusFilter; label: string }[]
+          ).map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={statusFilter === item.id}
+              onClick={() => {
+                playUiTick(soundEnabled);
+                setStatusFilter(item.id);
+              }}
+              className={`inline-flex min-h-[40px] cursor-pointer items-center border px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors ${
+                statusFilter === item.id
+                  ? 'border-[#A855F7] bg-[#7C3AED] text-[#F7F2E7]'
+                  : 'border-[#F7F2E7]/20 bg-[#14121D] text-[#F7F2E7]/75 hover:border-[#F5B82E] hover:text-[#F5B82E]'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
 
         {/* Responsive 9:16 Film-Frame Grid */}
         <motion.div

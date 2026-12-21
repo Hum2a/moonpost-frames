@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Frame Missing | Moonpost Frames</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #0b0a10;
+        color: #f7f2e7;
+        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+        padding: 24px;
+        background-image:
+          radial-gradient(circle at 18% 20%, rgba(245, 184, 46, 0.2), transparent 45%),
+          radial-gradient(circle at 82% 80%, rgba(124, 58, 237, 0.26), transparent 45%),
+          radial-gradient(rgba(247, 242, 231, 0.1) 1px, transparent 1px);
+        background-size: auto, auto, 14px 14px;
+      }
+      .card {
+        max-width: 520px;
+        text-align: center;
+        border: 2px solid #f5b82e;
+        background: #14121d;
+        padding: 40px 32px;
+        box-shadow: 6px 6px 0 #000, 10px 10px 0 rgba(124, 58, 237, 0.55);
+      }
+      .stamp {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 112px;
+        height: 112px;
+        border-radius: 999px;
+        border: 3px dashed #f5b82e;
+        font-family: ui-monospace, monospace;
+        font-weight: 800;
+        font-size: 32px;
+        color: #f5b82e;
+        margin-bottom: 20px;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 2.75rem);
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        margin-bottom: 12px;
+      }
+      p {
+        color: rgba(247, 242, 231, 0.8);
+        line-height: 1.55;
+        margin-bottom: 28px;
+      }
+      a {
+        display: inline-block;
+        padding: 13px 26px;
+        background: #f5b82e;
+        color: #0b0a10;
+        text-decoration: none;
+        font-family: ui-monospace, monospace;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+      }
+      a:hover { background: #ffd54f; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="stamp" aria-hidden="true">404</div>
+      <h1>Frame Not Found</h1>
+      <p>That reel cut didn't make the final export. Head back to the Moonpost Frames showcase to watch the latest fights and originals.</p>
+      <a href="/">Back to Moonpost Frames</a>
+    </main>
+  </body>
+</html>
