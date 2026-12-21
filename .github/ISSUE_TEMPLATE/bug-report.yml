@@ -1,0 +1,25 @@
+name: Bug Report
+description: Report a visual glitch, broken link, embed issue, or accessibility bug
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue clearly (device, browser, section, or URL with ?v=slug).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Go to ...\n2. Click ...\n3. Observe ..."
+  - type: dropdown
+    id: reduced-motion
+    attributes:
+      label: Calm Mode / Reduced Motion enabled?
+      options:
+        - "No (HYPE mode)"
+        - "Yes (CALM mode)"
+        - "Not sure"

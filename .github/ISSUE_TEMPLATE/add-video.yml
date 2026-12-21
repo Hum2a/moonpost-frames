@@ -1,0 +1,47 @@
+name: Add / Update Video
+description: Queue a new Moonpost Frames Short/Reel or update a published YouTube ID
+title: "[Video]: "
+labels: ["content"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Video Title
+      placeholder: "e.g. Character A vs Character B"
+    validations:
+      required: true
+  - type: input
+    id: slug
+    attributes:
+      label: Slug (for src/data/videos.ts)
+      placeholder: "e.g. character-a-vs-character-b"
+    validations:
+      required: true
+  - type: dropdown
+    id: series
+    attributes:
+      label: Series
+      options:
+        - Moonpost Versus
+        - Originals
+    validations:
+      required: true
+  - type: input
+    id: youtube-id
+    attributes:
+      label: YouTube Shorts ID (leave blank if queued)
+      placeholder: "e.g. dQw4w9WgXcQ"
+  - type: input
+    id: instagram-url
+    attributes:
+      label: Instagram Reel URL
+      placeholder: "https://www.instagram.com/reel/..."
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Policy Checks
+      options:
+        - label: Contains zero personal creator names
+          required: true
+        - label: Marked as unofficial fan animation if using franchise characters
+          required: true
