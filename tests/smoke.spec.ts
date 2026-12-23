@@ -50,7 +50,7 @@ test.describe('Moonpost Frames smoke tests', () => {
   test('filters by Live Now vs Upcoming Queue status', async ({ page }) => {
     await page.goto('/');
     const versusSection = page.locator('#versus');
-    await versusSection.getByRole('button', { name: /Live Now \(2\)/i }).click();
+    await versusSection.getByRole('button', { name: /Live Now \(4\)/i }).click();
     await expect(versusSection.getByText('Moonpost Versus 11')).toBeVisible();
     await expect(versusSection.getByText('Moonpost Versus 01')).toBeHidden();
   });
